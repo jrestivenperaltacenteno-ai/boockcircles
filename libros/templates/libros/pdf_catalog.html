@@ -1,0 +1,32 @@
+<!DOCTYPE html>
+<html>
+<head>
+    <meta charset="UTF-8">
+    <style>
+        body { font-family: Helvetica, Arial, sans-serif; color: #333; }
+        .header { text-align: center; border-bottom: 3px solid #764ba2; padding-bottom: 20px; margin-bottom: 30px; }
+        .title { font-size: 28pt; color: #764ba2; font-weight: bold; }
+        .subtitle { font-size: 14pt; color: #666; margin-top: 10px; }
+        .book-item { border-bottom: 1px solid #eee; padding: 15px 0; }
+        .book-title { font-size: 14pt; font-weight: bold; color: #444; }
+        .book-author { font-size: 12pt; color: #777; font-style: italic; }
+        .book-synopsis { font-size: 11pt; color: #555; margin-top: 5px; text-align: justify; }
+    </style>
+</head>
+<body>
+    <div class="header">
+        <div class="title">📚 BookCircle Catálogo</div>
+        <div class="subtitle">Lista completa de libros registrados en la comunidad</div>
+    </div>
+
+    {% for libro in libros %}
+    <div class="book-item">
+        <div class="book-title">{{ libro.titulo }}</div>
+        <div class="book-author">{{ libro.autor }}</div>
+        <div class="book-synopsis">{{ libro.sinopsis }}</div>
+    </div>
+    {% empty %}
+    <p>No hay libros registrados en el catálogo.</p>
+    {% endfor %}
+</body>
+</html>

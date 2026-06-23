@@ -1,0 +1,30 @@
+{% extends 'libros/base.html' %}
+
+{% block content %}
+<div class="row justify-content-center animate-fade-in">
+    <div class="col-lg-8">
+        <div class="card shadow-lg border-0 p-0 overflow-hidden">
+            <div class="p-4 text-center" style="background: var(--primary-gradient); color: white;">
+                <h1 class="fw-bold">📖 {{ libro.titulo }}</h1>
+                <p class="mb-0"> la obra de {{ libro.autor }}</p>
+                <a href="{% url 'detalle_libro' libro.id %}" class="btn btn-light btn-sm rounded-pill px-4 mt-3 text-primary fw-bold">
+                    ← Volver al Detalle
+                </a>
+            </div>
+            <div class="card-body p-5 bg-white">
+                <div class="book-content text-dark" style="font-size: 1.2rem; line-height: 2; text-align: justify; white-space: pre-wrap;">
+                    {% if libro.contenido %}
+                        {{ libro.contenido }}
+                    {% else %}
+                        <div class="text-center py-5">
+                            <img src="https://cdn-icons-png.flaticon.com/512/2234/2234634.png" width="100" class="mb-3 opacity-50">
+                            <h4 class="text-muted">Este libro no tiene contenido digital disponible.</h4>
+                            <p>Puedes intentar descargarlo en PDF si el autor subió el archivo original.</p>
+                        </div>
+                    {% endif %}
+                </div>
+            </div>
+        </div>
+    </div>
+</div>
+{% endblock %}

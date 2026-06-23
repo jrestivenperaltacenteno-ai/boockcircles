@@ -1,0 +1,56 @@
+{% extends 'libros/base.html' %}
+
+{% block content %}
+<div class="row justify-content-center animate-fade-in">
+    <div class="col-md-10">
+        <div class="card glass-card p-5 shadow-lg text-center border-0 mb-5">
+            <div class="mx-auto mb-3" style="width: 100px; height: 100px; background: var(--primary-gradient); border-radius: 50%; display: flex; align-items: center; justify-content: center; font-size: 3rem; color: white; box-shadow: 0 10px 20px rgba(0,0,0,0.1);">
+                👤
+            </div>
+            <h1 class="fw-bold">Perfil de {{ usuario.username }}</h1>
+            <p class="text-muted">Gestiona tu cuenta y tus contribuciones a la comunidad</p>
+            <a href="{% url 'editar_perfil' %}" class="btn btn-primary btn-sm rounded-pill px-4">Editar Mi Perfil</a>
+        </div>
+
+        <div class="row">
+            <div class="col-lg-6">
+                <h3 class="fw-bold mb-4">Mis Libros Registrados</h3>
+                {% for libro in libros_propios %}
+                <div class="card p-3 mb-3 shadow-sm border-0 animate-fade-in">
+                    <div class="d-flex justify-content-between align-items-center">
+                        <div>
+                            <strong class="text-dark">{{ libro.titulo }}</strong><br>
+                            <small class="text-muted">{{ libro.autor }}</small>
+                        </div>
+                        <a href="{% url 'borrar_libro' libro.id %}" class="btn btn-outline-danger btn-sm rounded-pill">Borrar</a>
+                    </div>
+                </div>
+                {% empty %}
+                <div class="text-center py-4 card bg-light border-0">
+                    <p class="text-muted mb-0">Aún no has registrado ningún libro.</p>
+                </div>
+                {% endfor %}
+            </div>
+
+            <div class="col-lg-6">
+                <h3 class="fw-bold mb-4">Mis Reseñas</h3>
+                {% for resena in resenas %}
+                <div class="card p-3 mb-3 shadow-sm border-0 animate-fade-in">
+                    <div class="d-flex justify-content-between align-items-center mb-2">
+                        <strong class="text-primary">📖 {{ resena.libro.titulo }}</strong>
+                        <span class="badge-star">⭐ {{ resena.puntuacion }}/5</span>
+                    </div>
+                    <p class="text-secondary small" style="font-style: italic;">"{{ resena.comentario }}"</p>
+                    <a href="{% url 'detalle_libro' resena.libro.id %}" class="btn btn-sm btn-outline-primary rounded-pill py-1 px-3">Ver Libro</a>
+                </div>
+                {% empty %}
+                <div class="text-center py-4 card bg-light border-0">
+                    <p class="text-muted mb-0">Aún no has dejado ninguna reseña.</p>
+                </div>
+                {% endfor %}
+            </div>
+        </div>
+    </div>
+</div>
+{% endblock %}
+

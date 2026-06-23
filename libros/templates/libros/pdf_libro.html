@@ -1,0 +1,106 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8">
+    <style>
+        @page {
+            size: A4;
+            margin: 2cm;
+        }
+        body { 
+            font-family: Helvetica, Arial, sans-serif; 
+            color: #333; 
+            line-height: 1.5;
+        }
+        .header { 
+            text-align: center; 
+            border-bottom: 3px solid #764ba2; 
+            padding-bottom: 20px; 
+            margin-bottom: 30px; 
+        }
+        .title { 
+            font-size: 24pt; 
+            color: #764ba2; 
+            font-weight: bold; 
+        }
+        .author { 
+            font-size: 14pt; 
+            color: #666; 
+            margin-bottom: 20px; 
+        }
+        .section-title { 
+            font-size: 16pt; 
+            color: #764ba2; 
+            border-bottom: 1px solid #eee; 
+            padding-bottom: 5px; 
+            margin-top: 30px; 
+        }
+        .synopsis { 
+            font-size: 12pt; 
+            text-align: justify; 
+            margin-bottom: 20px; 
+        }
+        .review-card { 
+            border: 1px solid #eee; 
+            padding: 10px; 
+            margin-bottom: 10px; 
+            border-radius: 5px; 
+        }
+        .review-user { 
+            font-weight: bold; 
+            color: #444; 
+        }
+        .review-rating { 
+            color: #f1c40f; 
+            font-weight: bold; 
+            float: right; 
+        }
+        .review-text { 
+            font-style: italic; 
+            font-size: 11pt; 
+            margin-top: 5px; 
+        }
+        .footer { 
+            margin-top: 50px; 
+            text-align: center; 
+            font-size: 10pt; 
+            color: #888; 
+            border-top: 1px solid #eee; 
+            padding-top: 20px;
+        }
+        .url-link { 
+            color: #764ba2; 
+            text-decoration: none; 
+            font-weight: bold; 
+        }
+    </style>
+</head>
+<body>
+    <div class="header">
+        <div class="title">{{ libro.titulo }}</div>
+        <div class="author">Autor: {{ libro.autor }}</div>
+    </div>
+
+    <div class="section-title">Sinopsis</div>
+    <div class="synopsis">{{ libro.sinopsis }}</div>
+
+    <div class="section-title">Reseñas de la Comunidad</div>
+    {% for resena in resenas %}
+    <div class="review-card">
+        <span class="review-user">{{ resena.usuario.username }}</span>
+        <span class="review-rating">⭐ {{ resena.puntuacion }}/5</span>
+        <div class="review-text">{{ resena.comentario }}</div>
+    </div>
+    {% empty %}
+    <p>Aún no hay reseñas disponibles para este libro.</p>
+    {% endfor %}
+
+    <div class="footer">
+        <p>Este documento fue generado automáticamente por <strong>BookCircle</strong>.</p>
+        <p>Puedes ver este libro y dejar más reseñas en el siguiente enlace:</p>
+        <p class="url-link">{{ book_url }}</p>
+    </div>
+</body>
+</html>
+
+

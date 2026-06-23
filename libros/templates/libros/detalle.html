@@ -1,0 +1,84 @@
+{% extends 'libros/base.html' %}
+
+{% block content %}
+<div class="row animate-fade-in">
+    <div class="col-lg-7">
+        <div class="card shadow-sm p-4 mb-4 border-0">
+            <div class="d-flex align-items-center mb-3">
+                <div class="bg-primary text-white rounded-circle p-3 me-3" style="width: 60px; height: 60px; display: flex; align-items: center; justify-content: center; font-size: 1.5rem;">📖</div>
+                <h1 class="fw-bold mb-0">{{ libro.titulo }}</h1>
+            </div>
+            <div class="d-flex justify-content-between align-items-center mb-3">
+                <h4 class="text-muted mb-0">Por <span class="text-dark fw-semibold">{{ libro.autor }}</span> {% if libro.anio_publicacion %}({{ libro.anio_publicacion }}){% endif %}</h4>
+                
+                <div class="d-flex gap-2">
+                    {% if libro.url_original %}
+                        <a href="{{ libro.url_original }}" target="_blank" class="btn btn-success btn-sm rounded-pill shadow-sm">
+                            🌐 Libro Original
+                        </a>
+                    {% endif %}
+                </div>
+            </div>
+            <hr class="opacity-25">
+            <h5 class="fw-bold mb-3">Sinopsis</h5>
+            <p class="lead text-secondary" style="line-height: 1.8;">{{ libro.sinopsis }}</p>
+            
+            <div class="text-center mt-4">
+                <a href="{% url 'leer_libro' libro.id %}" class="btn btn-primary btn-lg rounded-pill px-5 fw-bold shadow">
+                    📖 Leer Libro Completo
+                </a>
+            </div>
+        </div>
+
+        <div class="mb-5">
+            <h3 class="fw-bold mb-4">Reseñas de la Comunidad</h3>
+            {% for resena in resenas %}
+            <div class="card mb-3 p-3 animate-fade-in border-0 shadow-sm">
+                <div class="d-flex justify-content-between align-items-center mb-2">
+                    <div class="d-flex align-items-center">
+                        <div class="rounded-circle bg-light text-primary fw-bold p-2 me-2" style="width: 35px; height: 35px; display: flex; align-items: center; justify-content: center; font-size: 0.8rem;">
+                            {{ resena.usuario.username|slice:":1"|upper }}
+                        </div>
+                        <strong class="text-dark">{{ resena.usuario.username }}</strong>
+                    </div>
+                    <span class="badge-star">⭐ {{ resena.puntuacion }}/5</span>
+                </div>
+                <p class="text-secondary mb-0" style="font-style: italic;">"{{ resena.comentario }}"</p>
+            </div>
+            {% empty %}
+            <div class="text-center py-4 card bg-light border-0">
+                <p class="text-muted mb-0">Aún no hay reseñas para este libro. ¡Sé el primero en opinar!</p>
+            </div>
+            {% endfor %}
+        </div>
+    </div>
+
+    <div class="col-lg-5">
+        <div class="card glass-card p-4 shadow-lg sticky-top" style="top: 100px; z-index: 10;">
+            <h4 class="fw-bold mb-3 text-center">Deja tu Huella ✍️</h4>
+            {% if user.is_authenticated %}
+                <form method="POST" class="animate-fade-in">
+                    {% csrf_token %}
+                    {% for field in form %}
+                        <div class="mb-3">
+                            <label class="form-label fw-semibold">{{ field.label }}</label>
+                            {{ field }}
+                        </div>
+                    {% endfor %}
+                    <button type="submit" class="btn btn-primary w-100 py-3 fw-bold mt-3">Publicar Reseña</button>
+                </form>
+            {% else %}
+                <div class="text-center py-4">
+                    <div class="mb-3 text-muted">Para dejar tu opinión, debes ser parte de BookCircle.</div>
+                    <a href="{% url 'login_usuario' %}" class="btn btn-primary px-4 py-2">Iniciar Sesión</a>
+                </div>
+            {% endif %}
+        </div>
+    </div>
+</div>
+{% endblock %}
+
+
+
+
+

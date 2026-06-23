@@ -1,0 +1,43 @@
+{% extends 'libros/base.html' %}
+
+{% block content %}
+<div class="row justify-content-center align-items-center" style="min-height: 80vh;">
+    <div class="col-md-6 col-lg-5 animate-fade-in">
+        <div class="card glass-card p-5 shadow-lg text-center border-0">
+            <div class="mb-4">
+                <div class="position-relative d-inline-block">
+                    <span style="font-size: 4.5rem;">✨</span>
+                    <span class="position-absolute top-0 start-100 translate-middle badge rounded-pill bg-success" style="font-size: 0.6rem;">NEW</span>
+                </div>
+                <h2 class="fw-bold mt-3" style="color: #4a4a4a;">Únete a BookCircle</h2>
+                <p class="text-muted">Comienza tu viaje literario y comparte tus reseñas</p>
+            </div>
+            
+            {% if form.non_field_errors %}
+                <div class="alert alert-danger text-start small mb-3 shadow-sm">
+                    {{ form.non_field_errors }}
+                </div>
+            {% endif %}
+
+            <form method="POST" class="text-start">
+                {% csrf_token %}
+                {% for field in form %}
+                    <div class="mb-3">
+                        <label class="form-label fw-semibold text-dark">{{ field.label }}</label>
+                        {{ field }}
+                        {% if field.errors %}
+                            <div class="text-danger small mt-1">{{ field.errors }}</div>
+                        {% endif %}
+                    </div>
+                {% endfor %}
+                <button type="submit" class="btn btn-primary w-100 py-3 fw-bold mt-3 shadow">Crear Mi Cuenta</button>
+            </form>
+            <div class="mt-4 text-center text-muted small">
+                ¿Ya tienes cuenta? <a href="{% url 'login_usuario' %}" class="text-primary fw-bold text-decoration-none">Inicia sesión aquí</a>
+            </div>
+        </div>
+    </div>
+</div>
+{% endblock %}
+
+

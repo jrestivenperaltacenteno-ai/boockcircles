@@ -1,0 +1,3 @@
+# Render deployment command
+python manage.py migrate
+gunicorn core.wsgi

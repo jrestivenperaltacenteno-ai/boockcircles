@@ -1,0 +1,46 @@
+{% extends 'libros/base.html' %}
+
+{% block content %}
+<div class="hero-section text-center animate-fade-in">
+    <h1 class="display-3 fw-bold text-white">Descubre Historias</h1>
+    <p class="lead text-white-50">La comunidad donde los libros cobran vida a través de tus palabras</p>
+    
+    <div class="d-flex justify-content-center gap-3 mt-4 flex-wrap">
+        <a href="?sort=fecha" class="btn btn-light btn-sm rounded-pill px-4 {% if current_sort == 'fecha' %}fw-bold text-primary{% endif %}">
+            📅 Más Recientes
+        </a>
+        <a href="?sort=antiguos" class="btn btn-light btn-sm rounded-pill px-4 {% if current_sort == 'antiguos' %}fw-bold text-primary{% endif %}">
+            🕰️ Más Antiguos
+        </a>
+        <a href="?sort=puntuacion" class="btn btn-light btn-sm rounded-pill px-4 {% if current_sort == 'puntuacion' %}fw-bold text-primary{% endif %}">
+            ⭐ Mejor Valorados
+        </a>
+    </div>
+</div>
+
+<div class="row row-cols-1 row-cols-md-3 g-4">
+    {% for libro in libros %}
+    <div class="col">
+        <div class="card h-100 animate-fade-in">
+            <div class="card-body p-4">
+                <div class="d-flex justify-content-between align-items-start mb-2">
+                    <h5 class="card-title fw-bold text-dark mb-0">{{ libro.titulo }}</h5>
+                    {% if libro.avg_rating %}
+                        <span class="badge-star">⭐ {{ libro.avg_rating|floatformat:1 }}</span>
+                    {% endif %}
+                </div>
+                <h6 class="card-subtitle mb-3 text-muted">✍️ {{ libro.autor }}</h6>
+                <p class="card-text text-secondary mb-4">{{ libro.sinopsis|truncatechars:120 }}</p>
+                <a href="{% url 'detalle_libro' libro.id %}" class="btn btn-primary w-100 py-2">Explorar Libro</a>
+            </div>
+        </div>
+    </div>
+    {% empty %}
+    <div class="col-12 text-center py-5 animate-fade-in">
+        <img src="https://cdn-icons-png.flaticon.com/512/2234/2234634.png" width="150" class="mb-4 opacity-50">
+        <p class="text-muted fs-5">Aún no hay libros registrados en la comunidad.</p>
+    </div>
+    {% endfor %}
+</div>
+{% endblock %}
+

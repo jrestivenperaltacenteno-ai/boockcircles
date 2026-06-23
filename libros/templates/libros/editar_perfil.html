@@ -1,0 +1,34 @@
+{% extends 'libros/base.html' %}
+
+{% block content %}
+<div class="row justify-content-center align-items-center" style="min-height: 80vh;">
+    <div class="col-md-6 col-lg-5 animate-fade-in">
+        <div class="card glass-card p-5 shadow-lg text-center border-0">
+            <div class="mb-4">
+                <span style="font-size: 4rem;">⚙️</span>
+                <h2 class="fw-bold mt-3">Editar Mi Perfil</h2>
+                <p class="text-muted">Actualiza tu información personal</p>
+            </div>
+            <form method="POST" class="text-start">
+                {% csrf_token %}
+                <div class="mb-3">
+                    <label class="form-label fw-semibold text-dark">Nombre</label>
+                    <input type="text" name="first_name" class="form-control" value="{{ usuario.first_name }}" placeholder="Tu nombre">
+                </div>
+                <div class="mb-3">
+                    <label class="form-label fw-semibold text-dark">Apellido</label>
+                    <input type="text" name="last_name" class="form-control" value="{{ usuario.last_name }}" placeholder="Tu apellido">
+                </div>
+                <div class="mb-3">
+                    <label class="form-label fw-semibold text-dark">Correo Electrónico</label>
+                    <input type="email" name="email" class="form-control" value="{{ usuario.email }}" placeholder="correo@ejemplo.com">
+                </div>
+                <button type="submit" class="btn btn-primary w-100 py-3 fw-bold mt-3 shadow">Guardar Cambios</button>
+            </form>
+            <div class="mt-4 text-center">
+                <a href="{% url 'perfil_usuario' %}" class="text-muted text-decoration-none small">← Volver a mi perfil</a>
+            </div>
+        </div>
+    </div>
+</div>
+{% endblock %}
